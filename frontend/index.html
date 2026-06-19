@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>城配订单计费结算</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div>
+          <div class="brand">城配结算台</div>
+          <div class="sub">订单、计费、出账、收款</div>
+        </div>
+        <nav>
+          <a href="#orders">订单</a>
+          <a href="#settlements">结算</a>
+          <a href="#audit">记录</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="topbar">
+          <div>
+            <h1>城配物流订单计费结算</h1>
+            <p>录入订单后自动计费，确认结算单，再登记收款。</p>
+          </div>
+          <button id="refreshBtn" class="ghost">刷新</button>
+        </section>
+
+        <section class="stats" id="stats"></section>
+
+        <section class="workspace">
+          <form id="orderForm" class="panel">
+            <div class="panel-head">
+              <h2>新建订单</h2>
+              <span>自动计算应收</span>
+            </div>
+            <label>
+              客户名称
+              <input name="customerName" required placeholder="例如：锦城生鲜" />
+            </label>
+            <div class="grid2">
+              <label>
+                起点
+                <input name="origin" required placeholder="仓库或门店" />
+              </label>
+              <label>
+                终点
+                <input name="destination" required placeholder="配送地址" />
+              </label>
+            </div>
+            <div class="grid3">
+              <label>
+                车型
+                <select name="vehicleType">
+                  <option value="bike">电动车</option>
+                  <option value="van" selected>面包车</option>
+                  <option value="truck">厢货</option>
+                </select>
+              </label>
+              <label>
+                公里数
+                <input name="distanceKm" type="number" min="0.1" step="0.1" required value="12" />
+              </label>
+              <label>
+                重量 kg
+                <input name="weightKg" type="number" min="1" step="1" required value="180" />
+              </label>
+            </div>
+            <label class="check">
+              <input name="urgent" type="checkbox" />
+              <span>加急配送</span>
+            </label>
+            <label>
+              备注
+              <textarea name="remark" rows="3" placeholder="装卸、温控、回单等说明"></textarea>
+            </label>
+            <button type="submit">创建并计费</button>
+            <p id="formMsg" class="message"></p>
+          </form>
+
+          <section id="orders" class="panel wide">
+            <div class="panel-head">
+              <h2>订单列表</h2>
+              <span id="orderCount"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>订单</th>
+                    <th>客户</th>
+                    <th>线路</th>
+                    <th>费用</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="orderRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="bottom-grid">
+          <section id="settlements" class="panel">
+            <div class="panel-head">
+              <h2>结算单</h2>
+              <span>待收与已收</span>
+            </div>
+            <div id="settlementList" class="list"></div>
+          </section>
+
+          <section id="audit" class="panel">
+            <div class="panel-head">
+              <h2>操作记录</h2>
+              <span>关键动作留痕</span>
+            </div>
+            <div id="auditList" class="list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
