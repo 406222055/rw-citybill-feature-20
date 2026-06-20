@@ -3,7 +3,6 @@ package main
 import (
 	"crypto/rand"
 	"crypto/sha256"
-	"encoding/csv"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -977,15 +976,40 @@ func (a *App) handleExport(w http.ResponseWriter, r *http.Request) {
 		AttachSummary    string
 	}
 
+	settlementIDToOrderID := make(map[string]string)
+	for i := range a.data.Settlements {
+		settlementIDToOrderID[a.data.Settlements[i].ID] = a.data.Settlements[i].OrderID
+	}
+
 	attachmentCountsByOrder := make(map[string]map[AttachmentCategory]int)
+	seenAttachment := make(map[string]bool)
 	for _, att := range a.data.Attachments {
-		if att.DeletedAt != nil || att.OrderID == "" {
+		if att.DeletedAt != nil {
 			continue
 		}
-		if attachmentCountsByOrder[att.OrderID] == nil {
-			attachmentCountsByOrder[att.OrderID] = make(map[AttachmentCategory]int)
+
+		targetOrderID := ""
+		if att.OrderID != "" {
+			targetOrderID = att.OrderID
+		} else if att.SettlementID != "" {
+			if oid, ok := settlementIDToOrderID[att.SettlementID]; ok {
+				targetOrderID = oid
+			}
 		}
-		attachmentCountsByOrder[att.OrderID][att.Category]++
+		if targetOrderID == "" {
+			continue
+		}
+
+		key := targetOrderID + "|" + att.ID
+		if seenAttachment[key] {
+			continue
+		}
+		seenAttachment[key] = true
+
+		if attachmentCountsByOrder[targetOrderID] == nil {
+			attachmentCountsByOrder[targetOrderID] = make(map[AttachmentCategory]int)
+		}
+		attachmentCountsByOrder[targetOrderID][att.Category]++
 	}
 
 	settlementByOrder := make(map[string]*Settlement)
@@ -1042,17 +1066,33 @@ func (a *App) handleExport(w http.ResponseWriter, r *http.Request) {
 	}
 	a.mu.Unlock()
 
-	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
-	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="reconciliation_%s.csv"`, time.Now().Format("20060102_150405")))
+	w.Header().Set("Content-Type", "application/vnd.ms-excel; charset=utf-8")
+	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="reconciliation_%s.xls"`, time.Now().Format("20060102_150405")))
 
-	fmt.Fprintf(w, "\xEF\xBB\xBF")
+	esc := func(s string) string {
+		s = strings.ReplaceAll(s, "&", "&amp;")
+		s = strings.ReplaceAll(s, "<", "&lt;")
+		s = strings.ReplaceAll(s, ">", "&gt;")
+		s = strings.ReplaceAll(s, "\"", "&quot;")
+		return s
+	}
 
-	cw := csv.NewWriter(w)
-	header := []string{"订单号", "客户名称", "起点", "终点", "应收金额(分)", "订单状态", "收款方式", "创建时间", "结算单号", "结算金额(分)", "结算状态", "货损凭证数", "签收回单数", "付款凭证数", "其他附件数", "附件说明"}
-	cw.Write(header)
+	var sb strings.Builder
+	sb.WriteString("<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:x=\"urn:schemas-microsoft-com:office:excel\" xmlns=\"http://www.w3.org/TR/REC-html40\">\n")
+	sb.WriteString("<head>\n<meta charset=\"UTF-8\">\n")
+	sb.WriteString("<!--[if gte mso 9]><xml>\n<x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>对账单</x:Name>\n")
+	sb.WriteString("<x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook>\n")
+	sb.WriteString("</xml><![endif]-->\n</head>\n<body>\n<table border=\"1\">\n")
+
+	headers := []string{"订单号", "客户名称", "起点", "终点", "应收金额(分)", "订单状态", "收款方式", "创建时间", "结算单号", "结算金额(分)", "结算状态", "货损凭证数", "签收回单数", "付款凭证数", "其他附件数", "附件说明"}
+	sb.WriteString("<tr style=\"font-weight:bold;background:#f0f0f0;\">\n")
+	for _, h := range headers {
+		sb.WriteString("<td>" + esc(h) + "</td>")
+	}
+	sb.WriteString("</tr>\n")
 
 	for _, row := range rows {
-		cw.Write([]string{
+		cells := []string{
 			row.OrderNo,
 			row.CustomerName,
 			row.Origin,
@@ -1069,9 +1109,17 @@ func (a *App) handleExport(w http.ResponseWriter, r *http.Request) {
 			strconv.Itoa(row.PaymentCount),
 			strconv.Itoa(row.OtherCount),
 			row.AttachSummary,
-		})
+		}
+		sb.WriteString("<tr>\n")
+		for _, c := range cells {
+			sb.WriteString("<td>" + esc(c) + "</td>")
+		}
+		sb.WriteString("</tr>\n")
 	}
-	cw.Flush()
+
+	sb.WriteString("</table>\n</body>\n</html>")
+
+	io.WriteString(w, sb.String())
 }
 
 func stateTextCN(status string) string {

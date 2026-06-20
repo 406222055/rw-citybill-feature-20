@@ -1,7 +1,7 @@
 {
   "orders": [
     {
-      "id": "ord-809ada4cb424",
+      "id": "ord-078191b4ce54",
       "orderNo": "ORD-20260619-001",
       "customerName": "星河便利店",
       "origin": "成都高新区仓",
@@ -17,10 +17,10 @@
       "urgentFee": 0,
       "totalFee": 12288,
       "status": "draft",
-      "createdAt": "2026-06-20T10:35:58.369766+08:00"
+      "createdAt": "2026-06-20T11:06:35.0048012+08:00"
     },
     {
-      "id": "ord-f5f8e8ebfeea",
+      "id": "ord-002633912f50",
       "orderNo": "ORD-20260619-002",
       "customerName": "锦城生鲜",
       "origin": "龙泉分拨中心",
@@ -36,48 +36,164 @@
       "urgentFee": 4281,
       "totalFee": 28065,
       "status": "settled",
-      "settlementId": "set-9f0fa414c3df",
-      "createdAt": "2026-06-20T12:05:58.369766+08:00",
-      "settledAt": "2026-06-20T13:38:31.2472782+08:00",
-      "settlementRemark": "????"
+      "settlementId": "set-2a0ec93c77da",
+      "createdAt": "2026-06-20T12:36:35.0048012+08:00",
+      "settledAt": "2026-06-20T14:08:42.6794549+08:00",
+      "settlementRemark": "??"
+    },
+    {
+      "id": "ord-6e0d16b3830d",
+      "orderNo": "ORD-20260620-141058-4600",
+      "customerName": "????",
+      "origin": "??A",
+      "destination": "??B",
+      "vehicleType": "van",
+      "distanceKm": 15,
+      "weightKg": 200,
+      "urgent": false,
+      "remark": "????",
+      "baseFee": 2800,
+      "distanceFee": 6300,
+      "weightFee": 800,
+      "urgentFee": 0,
+      "totalFee": 9900,
+      "status": "settled",
+      "settlementId": "set-b7cfe45e1aa0",
+      "createdAt": "2026-06-20T14:10:58.3429946+08:00",
+      "settledAt": "2026-06-20T14:10:58.3465412+08:00",
+      "settlementRemark": "??????"
+    },
+    {
+      "id": "ord-e618c080a1c4",
+      "orderNo": "ORD-20260620-141058-0600",
+      "customerName": "????",
+      "origin": "??C",
+      "destination": "??D",
+      "vehicleType": "truck",
+      "distanceKm": 30,
+      "weightKg": 500,
+      "urgent": true,
+      "remark": "??????",
+      "baseFee": 4600,
+      "distanceFee": 12600,
+      "weightFee": 3200,
+      "urgentFee": 3672,
+      "totalFee": 24072,
+      "status": "settled",
+      "settlementId": "set-4af182268e96",
+      "createdAt": "2026-06-20T14:10:58.3601906+08:00",
+      "settledAt": "2026-06-20T14:10:58.3618681+08:00",
+      "settlementRemark": "??????"
     }
   ],
   "settlements": [
     {
-      "id": "set-9f0fa414c3df",
-      "settlementNo": "SET-20260620-133831-8200",
-      "orderId": "ord-f5f8e8ebfeea",
+      "id": "set-2a0ec93c77da",
+      "settlementNo": "SET-20260620-140842-4900",
+      "orderId": "ord-002633912f50",
       "orderNo": "ORD-20260619-002",
       "customerName": "锦城生鲜",
       "receivableFee": 28065,
       "status": "unpaid",
-      "createdAt": "2026-06-20T13:38:31.2472782+08:00",
-      "remark": "????"
+      "createdAt": "2026-06-20T14:08:42.6794549+08:00",
+      "remark": "??"
+    },
+    {
+      "id": "set-b7cfe45e1aa0",
+      "settlementNo": "SET-20260620-141058-1200",
+      "orderId": "ord-6e0d16b3830d",
+      "orderNo": "ORD-20260620-141058-4600",
+      "customerName": "????",
+      "receivableFee": 9900,
+      "status": "unpaid",
+      "createdAt": "2026-06-20T14:10:58.3465412+08:00",
+      "remark": "??????"
+    },
+    {
+      "id": "set-4af182268e96",
+      "settlementNo": "SET-20260620-141058-8100",
+      "orderId": "ord-e618c080a1c4",
+      "orderNo": "ORD-20260620-141058-0600",
+      "customerName": "????",
+      "receivableFee": 24072,
+      "status": "unpaid",
+      "createdAt": "2026-06-20T14:10:58.3618681+08:00",
+      "remark": "??????"
     }
   ],
   "auditLogs": [
     {
-      "id": "log-6af727a595fc",
-      "orderId": "ord-809ada4cb424",
+      "id": "log-5441a81a8f19",
+      "orderId": "ord-078191b4ce54",
       "action": "seed",
       "message": "初始化演示订单",
-      "createdAt": "2026-06-20T10:35:58.369766+08:00"
+      "createdAt": "2026-06-20T11:06:35.0048012+08:00"
     },
     {
-      "id": "log-80e19ff79cb1",
-      "orderId": "ord-f5f8e8ebfeea",
+      "id": "log-7de5d9968888",
+      "orderId": "ord-002633912f50",
       "action": "seed",
       "message": "初始化演示订单",
-      "createdAt": "2026-06-20T12:05:58.369766+08:00"
+      "createdAt": "2026-06-20T12:36:35.0048012+08:00"
     },
     {
-      "id": "log-1e4c099421e7",
-      "orderId": "ord-f5f8e8ebfeea",
+      "id": "log-0bb5f9845399",
+      "orderId": "ord-002633912f50",
       "action": "settle",
-      "message": "生成结算单 SET-20260620-133831-8200",
-      "createdAt": "2026-06-20T13:38:31.2472782+08:00"
+      "message": "生成结算单 SET-20260620-140842-4900",
+      "createdAt": "2026-06-20T14:08:42.6794549+08:00"
+    },
+    {
+      "id": "log-5bc6fa9d64e8",
+      "orderId": "ord-6e0d16b3830d",
+      "action": "create",
+      "message": "创建订单并完成自动计费",
+      "createdAt": "2026-06-20T14:10:58.3429946+08:00"
+    },
+    {
+      "id": "log-b04d9902e6aa",
+      "orderId": "ord-6e0d16b3830d",
+      "action": "settle",
+      "message": "生成结算单 SET-20260620-141058-1200",
+      "createdAt": "2026-06-20T14:10:58.3465412+08:00"
+    },
+    {
+      "id": "log-85dae003a7fc",
+      "orderId": "ord-e618c080a1c4",
+      "action": "create",
+      "message": "创建订单并完成自动计费",
+      "createdAt": "2026-06-20T14:10:58.3601906+08:00"
+    },
+    {
+      "id": "log-52d2c8b32e65",
+      "orderId": "ord-e618c080a1c4",
+      "action": "settle",
+      "message": "生成结算单 SET-20260620-141058-8100",
+      "createdAt": "2026-06-20T14:10:58.3618681+08:00"
     }
   ],
-  "attachments": [],
-  "attachmentDeletions": []
+  "attachments": [
+    {
+      "id": "att-0d9d2226fbeb",
+      "fileName": "damage_proof.jpg",
+      "filePath": "att-0bc0ccbe96b4.jpg",
+      "fileSize": 212,
+      "fileType": "image",
+      "fileHash": "55983c2106338c33f6e18de121cef7f53ce688cbb7cea80c3c52f5e800c111ab",
+      "category": "damage_proof",
+      "settlementId": "set-2a0ec93c77da",
+      "createdAt": "2026-06-20T14:09:26.9354452+08:00",
+      "deletedAt": "2026-06-20T14:10:37.499876+08:00"
+    }
+  ],
+  "attachmentDeletions": [
+    {
+      "id": "del-30ce5502111a",
+      "attachmentId": "att-0d9d2226fbeb",
+      "fileName": "damage_proof.jpg",
+      "category": "damage_proof",
+      "settlementId": "set-2a0ec93c77da",
+      "deletedAt": "2026-06-20T14:10:37.499876+08:00"
+    }
+  ]
 }
