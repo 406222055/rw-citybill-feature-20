@@ -1,7 +1,7 @@
 {
   "orders": [
     {
-      "id": "ord-d822a75aff25",
+      "id": "ord-809ada4cb424",
       "orderNo": "ORD-20260619-001",
       "customerName": "星河便利店",
       "origin": "成都高新区仓",
@@ -17,10 +17,10 @@
       "urgentFee": 0,
       "totalFee": 12288,
       "status": "draft",
-      "createdAt": "2026-06-19T09:36:27.3801252+08:00"
+      "createdAt": "2026-06-20T10:35:58.369766+08:00"
     },
     {
-      "id": "ord-d6287496e8a5",
+      "id": "ord-f5f8e8ebfeea",
       "orderNo": "ORD-20260619-002",
       "customerName": "锦城生鲜",
       "origin": "龙泉分拨中心",
@@ -35,25 +35,49 @@
       "weightFee": 6080,
       "urgentFee": 4281,
       "totalFee": 28065,
-      "status": "draft",
-      "createdAt": "2026-06-19T11:06:27.3801252+08:00"
+      "status": "settled",
+      "settlementId": "set-9f0fa414c3df",
+      "createdAt": "2026-06-20T12:05:58.369766+08:00",
+      "settledAt": "2026-06-20T13:38:31.2472782+08:00",
+      "settlementRemark": "????"
     }
   ],
-  "settlements": [],
+  "settlements": [
+    {
+      "id": "set-9f0fa414c3df",
+      "settlementNo": "SET-20260620-133831-8200",
+      "orderId": "ord-f5f8e8ebfeea",
+      "orderNo": "ORD-20260619-002",
+      "customerName": "锦城生鲜",
+      "receivableFee": 28065,
+      "status": "unpaid",
+      "createdAt": "2026-06-20T13:38:31.2472782+08:00",
+      "remark": "????"
+    }
+  ],
   "auditLogs": [
     {
-      "id": "log-66d34e5b18f4",
-      "orderId": "ord-d822a75aff25",
+      "id": "log-6af727a595fc",
+      "orderId": "ord-809ada4cb424",
       "action": "seed",
       "message": "初始化演示订单",
-      "createdAt": "2026-06-19T09:36:27.3801252+08:00"
+      "createdAt": "2026-06-20T10:35:58.369766+08:00"
     },
     {
-      "id": "log-3933fc15cdf4",
-      "orderId": "ord-d6287496e8a5",
+      "id": "log-80e19ff79cb1",
+      "orderId": "ord-f5f8e8ebfeea",
       "action": "seed",
       "message": "初始化演示订单",
-      "createdAt": "2026-06-19T11:06:27.3801252+08:00"
+      "createdAt": "2026-06-20T12:05:58.369766+08:00"
+    },
+    {
+      "id": "log-1e4c099421e7",
+      "orderId": "ord-f5f8e8ebfeea",
+      "action": "settle",
+      "message": "生成结算单 SET-20260620-133831-8200",
+      "createdAt": "2026-06-20T13:38:31.2472782+08:00"
     }
-  ]
+  ],
+  "attachments": [],
+  "attachmentDeletions": []
 }

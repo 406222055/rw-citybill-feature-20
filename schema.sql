@@ -60,6 +60,42 @@ CREATE TABLE audit_logs (
 CREATE INDEX idx_audit_logs_order_id ON audit_logs(order_id);
 CREATE INDEX idx_audit_logs_created_at ON audit_logs(created_at);
 
+CREATE TABLE attachments (
+  id VARCHAR(32) PRIMARY KEY,
+  file_name VARCHAR(255) NOT NULL,
+  file_path VARCHAR(500) NOT NULL,
+  file_size BIGINT NOT NULL,
+  file_type VARCHAR(10) NOT NULL,
+  file_hash VARCHAR(64) NOT NULL,
+  category VARCHAR(30) NOT NULL,
+  order_id VARCHAR(32),
+  settlement_id VARCHAR(32),
+  created_at TIMESTAMP NOT NULL,
+  deleted_at TIMESTAMP NULL,
+  CONSTRAINT chk_attachments_category CHECK (category IN ('damage_proof', 'signed_receipt', 'payment_proof', 'other')),
+  CONSTRAINT chk_attachments_file_type CHECK (file_type IN ('image', 'pdf')),
+  CONSTRAINT fk_attachments_order FOREIGN KEY (order_id) REFERENCES logistics_orders(id),
+  CONSTRAINT fk_attachments_settlement FOREIGN KEY (settlement_id) REFERENCES settlements(id)
+);
+
+CREATE INDEX idx_attachments_order_id ON attachments(order_id);
+CREATE INDEX idx_attachments_settlement_id ON attachments(settlement_id);
+CREATE INDEX idx_attachments_category ON attachments(category);
+CREATE INDEX idx_attachments_file_hash ON attachments(file_hash);
+
+CREATE TABLE attachment_deletion_logs (
+  id VARCHAR(32) PRIMARY KEY,
+  attachment_id VARCHAR(32) NOT NULL,
+  file_name VARCHAR(255) NOT NULL,
+  category VARCHAR(30) NOT NULL,
+  order_id VARCHAR(32),
+  settlement_id VARCHAR(32),
+  deleted_at TIMESTAMP NOT NULL,
+  CONSTRAINT fk_deletion_logs_attachment FOREIGN KEY (attachment_id) REFERENCES attachments(id)
+);
+
+CREATE INDEX idx_deletion_logs_attachment_id ON attachment_deletion_logs(attachment_id);
+
 INSERT INTO logistics_orders (
   id, order_no, customer_name, origin, destination, vehicle_type,
   distance_km, weight_kg, urgent, base_fee, distance_fee, weight_fee,

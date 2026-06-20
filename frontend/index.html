@@ -27,6 +27,7 @@
             <p>录入订单后自动计费，确认结算单，再登记收款。</p>
           </div>
           <button id="refreshBtn" class="ghost">刷新</button>
+          <a id="exportBtn" href="/api/export" class="ghost" download>导出对账单</a>
         </section>
 
         <section class="stats" id="stats"></section>
@@ -122,6 +123,47 @@
           </section>
         </section>
       </main>
+    </div>
+
+    <div id="attachModal" class="modal-overlay" style="display:none">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="attachModalTitle">附件管理</h3>
+          <button class="modal-close" onclick="closeAttachModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="attachUploadForm" class="attach-form">
+            <div class="grid2">
+              <label>
+                附件分类
+                <select name="category" required>
+                  <option value="damage_proof">货损凭证</option>
+                  <option value="signed_receipt">签收回单</option>
+                  <option value="payment_proof">付款凭证</option>
+                  <option value="other">其他</option>
+                </select>
+              </label>
+              <label>
+                选择文件（图片/PDF）
+                <input name="file" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.pdf" required />
+              </label>
+            </div>
+            <button type="submit">上传附件</button>
+            <p id="attachMsg" class="message"></p>
+          </form>
+          <div id="attachList" class="attach-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="previewModal" class="modal-overlay" style="display:none">
+      <div class="modal modal-lg">
+        <div class="modal-head">
+          <h3 id="previewTitle">预览</h3>
+          <button class="modal-close" onclick="closePreviewModal()">&times;</button>
+        </div>
+        <div id="previewBody" class="preview-body"></div>
+      </div>
     </div>
 
     <script src="./app.js"></script>

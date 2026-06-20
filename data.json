@@ -1,0 +1,61 @@
+{
+  "orders": [
+    {
+      "id": "ord-797095a1b47c",
+      "orderNo": "ORD-20260619-001",
+      "customerName": "星河便利店",
+      "origin": "成都高新区仓",
+      "destination": "天府三街门店",
+      "vehicleType": "van",
+      "distanceKm": 18.4,
+      "weightKg": 320,
+      "urgent": false,
+      "remark": "种子演示数据",
+      "baseFee": 2800,
+      "distanceFee": 7728,
+      "weightFee": 1760,
+      "urgentFee": 0,
+      "totalFee": 12288,
+      "status": "draft",
+      "createdAt": "2026-06-20T10:31:48.8999987+08:00"
+    },
+    {
+      "id": "ord-08342907afe0",
+      "orderNo": "ORD-20260619-002",
+      "customerName": "锦城生鲜",
+      "origin": "龙泉分拨中心",
+      "destination": "春熙路前置仓",
+      "vehicleType": "truck",
+      "distanceKm": 31.2,
+      "weightKg": 860,
+      "urgent": true,
+      "remark": "种子演示数据",
+      "baseFee": 4600,
+      "distanceFee": 13104,
+      "weightFee": 6080,
+      "urgentFee": 4281,
+      "totalFee": 28065,
+      "status": "draft",
+      "createdAt": "2026-06-20T12:01:48.8999987+08:00"
+    }
+  ],
+  "settlements": [],
+  "auditLogs": [
+    {
+      "id": "log-b85b75c6a64f",
+      "orderId": "ord-797095a1b47c",
+      "action": "seed",
+      "message": "初始化演示订单",
+      "createdAt": "2026-06-20T10:31:48.8999987+08:00"
+    },
+    {
+      "id": "log-6564282cb279",
+      "orderId": "ord-08342907afe0",
+      "action": "seed",
+      "message": "初始化演示订单",
+      "createdAt": "2026-06-20T12:01:48.8999987+08:00"
+    }
+  ],
+  "attachments": [],
+  "attachmentDeletions": []
+}
